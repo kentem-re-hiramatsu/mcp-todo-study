@@ -1,7 +1,7 @@
 import { app, InvocationContext, arg } from "@azure/functions";
 
 // Hello function - responds with hello message
-export async function mcpToolHello(_toolArguments: unknown, context: InvocationContext): Promise<string> {
+export const mcpToolHello = async (_toolArguments: unknown, context: InvocationContext): Promise<string> => {
     const mcptoolargs = context.triggerMetadata.mcptoolargs as {
         name?: string;
     };
@@ -10,7 +10,7 @@ export async function mcpToolHello(_toolArguments: unknown, context: InvocationC
     context.log(`Hello ${name}, I am MCP Tool!`);
 
     return `Hello ${name || 'World'}, I am MCP Tool!`;
-}
+};
 
 // Register the hello tool
 app.mcpTool('hello', {
